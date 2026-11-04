@@ -889,12 +889,12 @@ Value Search::Worker::search(
     // Hindsight adjustment of reductions based on static evaluation difference
     if (priorReduction >= 3 && !opponentWorsening){
         depth++;
-        reductionHistory[(ss - 1)->depth][~pos.side_to_move()][(ss - 1)->currentMove.to_sq()] << -180;
+        reductionHistory[(ss - 1)->depth][~pos.side_to_move()][(ss - 1)->currentMove.to_sq()] << -200;
     }
 
     if (priorReduction >= 2 && depth >= 2 && ss->staticEval + (ss - 1)->staticEval > 166){
         depth--;
-        reductionHistory[(ss - 1)->depth][~pos.side_to_move()][(ss - 1)->currentMove.to_sq()] << 180;
+        reductionHistory[(ss - 1)->depth][~pos.side_to_move()][(ss - 1)->currentMove.to_sq()] << 100;
     }
 
     // Step 6. At non-PV nodes we check for an early TT cutoff. Note that we
@@ -1389,7 +1389,11 @@ moves_loop:  // When in check, search starts here
         // Decrease/increase reduction for moves with a good/bad history
         r -= ss->statScore * 439 / 4096;
 
-        r += reductionHistory[depth][~pos.side_to_move()][move.to_sq()] / 40;
+        // dbg_mean_of(reductionHistory[depth][~pos.side_to_move()][move.to_sq()]);
+        // dbg_extremes_of(reductionHistory[depth][~pos.side_to_move()][move.to_sq()]);
+        // dbg_stdev_of(reductionHistory[depth][~pos.side_to_move()][move.to_sq()]);
+
+        r += reductionHistory[depth][~pos.side_to_move()][move.to_sq()] / 30;
 
         if (!capture && !is_decisive(alpha))
             r += 3 * std::clamp(alpha - eval, -64, 96);
