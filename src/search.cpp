@@ -1517,9 +1517,7 @@ moves_loop:  // When in check, search starts here
 
                 // Post LMR continuation history updates
                 if (value > alpha)
-                    update_continuation_histories(ss, movedPiece, move.to_sq(), 1805);
-                else
-                    update_continuation_histories(ss, movedPiece, move.to_sq(), 805);
+                    update_continuation_histories(ss, movedPiece, move.to_sq(), 1505);
             }
         }
 
